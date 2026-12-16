@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto — Todo en uno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body>
+    <main class="dashboard-wrapper">
+      <header class="dashboard-header">
+        <div>
+          <h1 class="titulo-principal">Mi Proyecto</h1>
+          <p class="subtitulo-principal">Reloj, contraseñas, enlaces y el tiempo en una vista</p>
+        </div>
+        <button id="btn-tema" class="btn-tema" type="button">🌙</button>
+      </header>
+
+      <section class="grid-dashboard">
+        <!-- 1. Reloj y Fecha -->
+        <article class="tarjeta-modulo">
+          <h2 class="titulo-modulo">
+            <a class="enlace-titulo-modulo" href="./pages/reloj.html">Reloj y Fecha</a>
+          </h2>
+          <div id="hora-actual" class="hora-display">00:00:00</div>
+          <p id="fecha-actual" class="fecha-display">Cargando fecha...</p>
+        </article>
+
+        <!-- 2. Generador de Contraseñas -->
+        <article class="tarjeta-modulo">
+          <h2 class="titulo-modulo">
+            <a class="enlace-titulo-modulo" href="./pages/password.html">Generador de Contraseñas</a>
+          </h2>
+          <form id="form-password" class="form-bloque">
+            <div class="campo">
+              <label for="longitud-password" class="etiqueta">Longitud (12 - 50)</label>
+              <input
+                id="longitud-password"
+                class="input-texto"
+                type="number"
+                min="12"
+                max="50"
+                value="16"
+              />
+            </div>
+
+            <div class="opciones-check">
+              <label class="check-item">
+                <input id="chk-mayus" type="checkbox" checked />
+                <span>Mayúsculas</span>
+              </label>
+              <label class="check-item">
+                <input id="chk-minus" type="checkbox" checked />
+                <span>Minúsculas</span>
+              </label>
+              <label class="check-item">
+                <input id="chk-numeros" type="checkbox" checked />
+                <span>Números</span>
+              </label>
+              <label class="check-item">
+                <input id="chk-simbolos" type="checkbox" checked />
+                <span>Símbolos</span>
+              </label>
+            </div>
+
+            <button class="btn-primario" type="submit">Generar contraseña</button>
+          </form>
+
+          <p id="aviso-password" class="mensaje-estado hidden"></p>
+
+          <div class="resultado-password">
+            <input
+              id="salida-password"
+              class="input-texto"
+              type="text"
+              readonly
+              placeholder="Tu contraseña aparecerá aquí"
+            />
+            <button id="btn-copiar-password" class="btn-secundario" type="button">Copiar</button>
+          </div>
+        </article>
+
+        <!-- 3. Enlaces de Interés -->
+        <article class="tarjeta-modulo">
+          <h2 class="titulo-modulo">
+            <a class="enlace-titulo-modulo" href="./pages/enlaces.html">Enlaces de Interés</a>
+          </h2>
+          <form id="form-enlace" class="form-bloque">
+            <div class="campo">
+              <label for="titulo-enlace" class="etiqueta">Título</label>
+              <input
+                id="titulo-enlace"
+                class="input-texto"
+                type="text"
+                placeholder="Ej. GitHub"
+              />
+            </div>
+            <div class="campo">
+              <label for="url-enlace" class="etiqueta">URL</label>
+              <input
+                id="url-enlace"
+                class="input-texto"
+                type="text"
+                placeholder="Ej. github.com"
+              />
+            </div>
+            <button class="btn-primario" type="submit">Añadir enlace</button>
+          </form>
+
+          <p id="mensaje-enlaces" class="mensaje-estado hidden"></p>
+
+          <div class="cabecera-sublista">
+            <h3 class="subtitulo-seccion">Guardados</h3>
+            <button id="btn-borrar-todo" class="btn-peligro hidden" type="button">
+              Borrar todo
+            </button>
+          </div>
+
+          <ul id="lista-enlaces" class="lista-enlaces"></ul>
+          <p id="lista-vacia" class="texto-suave">Aún no tienes enlaces guardados.</p>
+        </article>
+
+        <!-- 4. El Tiempo -->
+        <article class="tarjeta-modulo">
+          <h2 class="titulo-modulo">
+            <a class="enlace-titulo-modulo" href="./pages/tiempo.html">El Tiempo</a>
+          </h2>
+          <p id="estado-tiempo" class="mensaje-estado">Cargando tiempo...</p>
+
+          <div id="bloque-tiempo" class="bloque-tiempo hidden">
+            <div class="cabecera-tiempo">
+              <div>
+                <p id="ciudad-pais" class="ciudad-pais"></p>
+                <p id="condicion-clima" class="condicion-clima"></p>
+              </div>
+              <div class="temp-caja">
+                <img id="icono-clima" class="icono-clima" src="" alt="Icono del clima" />
+                <span id="temp-actual" class="temp-actual"></span>
+              </div>
+            </div>
+
+            <div class="metricas-tiempo">
+              <div class="metrica-item">
+                <span class="texto-suave">Precipitación</span>
+                <strong id="precip-actual"></strong>
+              </div>
+              <div class="metrica-item">
+                <span class="texto-suave">Humedad</span>
+                <strong id="humedad-actual"></strong>
+              </div>
+              <div class="metrica-item">
+                <span class="texto-suave">Viento</span>
+                <strong id="viento-actual"></strong>
+              </div>
+            </div>
+
+            <h3 class="subtitulo-seccion">Previsión por horas (24h)</h3>
+            <div id="lista-horas" class="lista-horas"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./js/index.js"></script>
+    <script src="./js/fondo.js"></script>
+  </body>
+</html>
