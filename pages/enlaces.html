@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enlaces de Interés — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/enlaces.css" />
+  </head>
+  <body>
+    <main class="enlaces-wrapper">
+      <header class="enlaces-header">
+        <a class="enlace-volver" href="../index.html">← Volver al dashboard</a>
+        <button id="btn-tema" class="btn-tema" type="button">🌙</button>
+      </header>
+
+      <section class="tarjeta-enlaces">
+        <h1 class="titulo">Añade tu enlace de interés</h1>
+        <p class="descripcion">
+          Guarda tus accesos rápidos con título y URL. Se abrirán en una pestaña nueva y se conservarán en tu navegador.
+        </p>
+
+        <form id="form-enlace" class="form-enlace">
+          <div class="campo">
+            <label for="titulo-enlace" class="etiqueta">Título del enlace</label>
+            <input
+              id="titulo-enlace"
+              class="input-texto"
+              type="text"
+              placeholder="Ej. GitHub"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="url-enlace" class="etiqueta">URL</label>
+            <input
+              id="url-enlace"
+              class="input-texto"
+              type="text"
+              placeholder="Ej. github.com o https://github.com"
+            />
+          </div>
+
+          <button id="btn-agregar" class="btn-primario" type="submit">Añadir enlace</button>
+        </form>
+
+        <p id="mensaje-estado" class="mensaje-estado hidden"></p>
+
+        <div class="cabecera-lista">
+          <h2 class="subtitulo">Enlaces guardados</h2>
+          <button id="btn-borrar-todo" class="btn-peligro hidden" type="button">
+            Borrar todo
+          </button>
+        </div>
+
+        <ul id="lista-enlaces" class="lista-enlaces"></ul>
+        <p id="lista-vacia" class="lista-vacia">Aún no tienes enlaces guardados.</p>
+      </section>
+    </main>
+
+    <script src="../js/enlaces.js"></script>
+  </body>
+</html>

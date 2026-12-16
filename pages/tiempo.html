@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Tiempo — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/tiempo.css" />
+  </head>
+  <body>
+    <main class="tiempo-wrapper">
+      <header class="tiempo-header">
+        <a class="enlace-volver" href="../index.html">← Volver al dashboard</a>
+        <button id="btn-tema" class="btn-tema" type="button">🌙</button>
+      </header>
+
+      <p id="mensaje-estado" class="mensaje-estado">Cargando previsión meteorológica...</p>
+
+      <section id="tarjeta-actual" class="tarjeta-tiempo hidden">
+        <div class="ubicacion-bloque">
+          <h1 id="ciudad-pais" class="ciudad-pais">Santa Cruz de Tenerife, España</h1>
+          <p id="estado-clima" class="estado-clima"></p>
+        </div>
+
+        <div class="temperatura-principal">
+          <img id="icono-actual" class="icono-actual" src="" alt="Icono del clima actual" />
+          <span id="temp-actual" class="temp-actual"></span>
+        </div>
+
+        <div class="detalles-actuales">
+          <div class="detalle-item">
+            <span class="detalle-etiqueta">Precipitaciones</span>
+            <span id="precipitaciones" class="detalle-valor"></span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-etiqueta">Humedad</span>
+            <span id="humedad" class="detalle-valor"></span>
+          </div>
+          <div class="detalle-item">
+            <span class="detalle-etiqueta">Viento</span>
+            <span id="viento" class="detalle-valor"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tarjeta-horas" class="tarjeta-tiempo hidden">
+        <h2 class="subtitulo-horas">Previsión por horas (24h)</h2>
+        <div id="lista-horas" class="lista-horas"></div>
+      </section>
+    </main>
+
+    <script src="../js/tiempo.js"></script>
+  </body>
+</html>

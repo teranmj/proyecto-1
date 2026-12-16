@@ -1,21 +1,19 @@
 // Clave para guardar el tema en localStorage
 const CLAVE_TEMA = "dashboard_tema"
 
-// Elementos del DOM
+// DOM
 const btnTema = document.querySelector("#btn-tema")
 const fraseElemento = document.querySelector("#frase")
 const horaElemento = document.querySelector("#hora")
 const fechaElemento = document.querySelector("#fecha")
 const mensajeEstado = document.querySelector("#mensaje-estado")
 
-// ---------- Funciones Helpers ----------
 
-// Añadir cero a la izquierda si el número es menor que 10
 function dosDigitos(numero) {
   return numero < 10 ? `0${numero}` : `${numero}`
 }
 
-// Formatear fecha como DD/MM/AAAA
+// Formatear fecha 
 function formatearFecha(fecha) {
   const dia = dosDigitos(fecha.getDate())
   const mes = dosDigitos(fecha.getMonth() + 1)
@@ -24,7 +22,7 @@ function formatearFecha(fecha) {
   return `${dia}/${mes}/${anio}`
 }
 
-// Formatear hora 24h como HH:MM:SS
+// Formatear hora 24h 
 function formatearHora(fecha) {
   const horas = dosDigitos(fecha.getHours())
   const minutos = dosDigitos(fecha.getMinutes())
@@ -33,7 +31,7 @@ function formatearHora(fecha) {
   return `${horas}:${minutos}:${segundos}`
 }
 
-// Obtener la frase exacta según la hora y los minutos (en minutos totales desde las 00:00)
+// Obtener la frase 
 function obtenerFrasePorHora(horas, minutos) {
   const totalMinutos = horas * 60 + minutos
 
@@ -54,13 +52,13 @@ function obtenerFrasePorHora(horas, minutos) {
   }
 }
 
-// Actualizar el icono del botón según si está activo dark-theme
+// Actualizar el icono del botón 
 function actualizarIconoTema() {
   const esOscuro = document.body.classList.contains("dark-theme")
   btnTema.textContent = esOscuro ? "☀️" : "🌙"
 }
 
-// Aplicar tema claro u oscuro y guardarlo en localStorage
+// Aplicar tema y guardarlo en localStorage
 function aplicarTema(esOscuro) {
   document.body.classList.toggle("dark-theme", esOscuro)
   actualizarIconoTema()
@@ -88,8 +86,7 @@ function cargarTemaGuardado() {
   }
 }
 
-// ---------- Actualización del Reloj ----------
-
+//  Actualización del Reloj 
 function actualizarReloj() {
   const ahora = new Date()
 
@@ -101,7 +98,7 @@ function actualizarReloj() {
   )
 }
 
-// ---------- Eventos e Inicio ----------
+//  Eventos e Inicio 
 
 btnTema.addEventListener("click", () => {
   const seraOscuro = !document.body.classList.contains("dark-theme")

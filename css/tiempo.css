@@ -1,0 +1,235 @@
+:root {
+  --bg-page: #eef6fc;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --tonooscuro: #0f2942;
+  --tonopagado: #52677d;
+  --tercertono: #64748b;
+  --tonointenso: #0284c7;
+  --tonosuave: #e0f2fe;
+  --border-color: rgba(100, 116, 139, 0.28);
+  --sombra: 0 10px 26px rgba(15, 41, 66, 0.12);
+}
+
+body.dark-theme {
+  --bg-page: #071324;
+  --bg-card: rgba(15, 35, 66, 0.84);
+  --tonooscuro: #f0f9ff;
+  --tonopagado: #94a3b8;
+  --tercertono: #7c8ea6;
+  --tonointenso: #38bdf8;
+  --tonosuave: rgba(56, 189, 248, 0.14);
+  --border-color: rgba(124, 142, 166, 0.32);
+  --sombra: 0 12px 28px rgba(2, 8, 20, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--tonooscuro);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.tiempo-wrapper {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.tiempo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.enlace-volver {
+  color: var(--tercertono);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.enlace-volver:hover {
+  color: var(--tonointenso);
+  text-decoration: underline;
+}
+
+.btn-tema {
+  background-color: var(--tonosuave);
+  color: var(--tonooscuro);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.5rem 0.95rem;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.btn-tema:hover {
+  border-color: var(--tonointenso);
+}
+
+.btn-tema:active {
+  transform: scale(0.98);
+}
+
+.mensaje-estado {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  color: var(--tonopagado);
+  font-weight: 500;
+  text-align: center;
+}
+
+.tarjeta-tiempo {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ubicacion-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ciudad-pais {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--tonooscuro);
+}
+
+.estado-clima {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--tonointenso);
+}
+
+.temperatura-principal {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--tonosuave);
+  border-left: 3px solid var(--tercertono);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+
+.icono-actual {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.temp-actual {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--tonooscuro);
+}
+
+.detalles-actuales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.detalle-item {
+  background-color: var(--tonosuave);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.detalle-etiqueta {
+  font-size: 0.85rem;
+  color: var(--tonopagado);
+}
+
+.detalle-valor {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--tonooscuro);
+}
+
+.subtitulo-horas {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--tonooscuro);
+}
+
+.lista-horas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.75rem;
+}
+
+.item-hora {
+  background-color: var(--tonosuave);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.hora-texto {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--tonopagado);
+}
+
+.hora-icono {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.hora-temp {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tonooscuro);
+}
+
+@media (max-width: 600px) {
+  .tarjeta-tiempo {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .detalles-actuales {
+    grid-template-columns: 1fr;
+  }
+}
